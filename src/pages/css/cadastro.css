@@ -1,22 +1,7 @@
-:root {
-  --u: 8px; /* exemplo */
-}
-
 body {
   margin: 0;
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
-}
-
-.cadastro-link {
-  color: #e0ac1c;
-  margin-top: calc(var(--u)*3);
-  font-size: calc(var(--u) * 2.5);
-  text-decoration: underline;
-  text-align: center;
-}
-.cadastro-link:hover{
-  color: #c99a10;
 }
 
 /* centraliza o cartão na vertical e na horizontal, só nesta página */
@@ -29,7 +14,6 @@ body {
 
 /* Cartão verde */
 .cadastroFolha {
-
   box-sizing: border-box;
   width: 420px;
   max-width: 92%;
@@ -49,24 +33,28 @@ body {
   color: #1fc4a0;
 }
 
-/* Cada linha: label + campo */
-.cadastroFolha label {
-  display: inline-block;
-  width: 130px;
+/* Cada linha: label + campo lado a lado */
+.cadastroFolha .campo {
+  display: flex;
+  align-items: center;
   margin-bottom: 14px;
+}
+
+.cadastroFolha .campo label {
+  flex: 0 0 130px;
   font-size: 15px;
   font-weight: bold;
 }
 
-/* Campos de texto e select */
+/* Campos de texto, senha e select */
 .cadastroFolha input[type="text"],
-.cadastroFolha select, 
-.cadastroFolha input[type="password"] {
+.cadastroFolha input[type="password"],
+.cadastroFolha select {
+  flex: 1;
+  min-width: 0;
   box-sizing: border-box;
-  width: calc(100% - 136px);
   height: 36px;
   padding: 0 14px;
-  margin-bottom: 14px;
   border: none;
   border-radius: 20px;
   background: #fff;
@@ -80,25 +68,30 @@ body {
 }
 
 .cadastroFolha input[type="text"]:focus,
+.cadastroFolha input[type="password"]:focus,
 .cadastroFolha select:focus {
   box-shadow: 0 0 0 3px #1fc4a0;
 }
 
 /* Rádios Contratante / Prestador */
-.cadastroFolha input[type="radio"] {
-  width: 16px;
-  height: 16px;
-  margin: 0 8px 0 4px;
-  accent-color: #e0ac1c;
-  cursor: pointer;
-  vertical-align: middle;
+.cadastroFolha .opcao {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
-.cadastroFolha input[type="radio"] + label {
-  width: auto;
-  margin-bottom: 10px;
+.cadastroFolha .opcao input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  accent-color: #e0ac1c;
   cursor: pointer;
-  vertical-align: middle;
+}
+
+.cadastroFolha .opcao label {
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 /* Botão Criar */
@@ -118,4 +111,18 @@ body {
 
 .cadastroFolha button:hover {
   background: #c99a10;
+}
+
+/* Link "Fazer login" */
+.cadastro-link {
+  display: block;
+  margin-top: 16px;
+  color: #e0ac1c;
+  font-size: 16px;
+  text-decoration: underline;
+  text-align: center;
+}
+
+.cadastro-link:hover {
+  color: #c99a10;
 }

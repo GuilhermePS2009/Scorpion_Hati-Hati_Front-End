@@ -138,3 +138,18 @@ body {
 .login-conteudo .login-cachorro:last-child {
   transform-origin: left center;
 }
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.login-card-titulo {
+  font-size: calc(var(--u) * 4.8);
+  font-weight: bold;
+  color: #1fc4a0;
+  margin-bottom: calc(var(--u) * 2.5);
+  /* sem align-self: fica centralizado */
+}
