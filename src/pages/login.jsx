@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./css/login.css";
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import { jsx } from "react/jsx-runtime";
 
 const formVazio = {
     nome: "",
@@ -24,14 +25,13 @@ function Login() {
         }
 
         try {
-            const response = await api.post("http://localhost:8080/contratantes/entrar", dadosLogin)
+            const response = await api.post("http://localhost:8080/usuarios/entrar", dadosLogin)
             setUsuario(response.data.u)
-            localStorage.setItem("usuario", usuario)
-
-            console.log(usuario)
-            console.log(usuario.tipo)
+            localStorage.setItem("usuario", JSON.stringify(response.data.u))
             
-            if(usuario.tipo == true)
+            console.log(response.data.msg)
+
+            if(response.data.u.tipo == true)
                 navegacao("/perfilContratante")
             else
                 navegacao("/perfilPrestador")
@@ -50,23 +50,21 @@ function Login() {
     <>
         <div className="login-topo">
             <h1 className="login-titulo">Hati-Hati</h1>
-            <spam className="login-lema">Cuidar é prioridade, pois da oportunidade</spam>
+            <span className="login-lema">Cuidar é prioridade, pois da oportunidade</span>
         </div>
         <div className="login-conteudo">
             <img className="login-cachorro" src="src/assets/Gold.png"/>
             <div className="login-card">
                 <form onSubmit={entrar}>
-                    <spam className="login-card-titulo">Login</spam>
+                    <span className="login-card-titulo">Login</span>
                     <input className="login-input" name="nome" type="text" placeholder="E-mail" onChange={mudar}/>
                     <input className="login-input" name="senha" type="password" placeholder="Senha" onChange={mudar}/>
 
-                    {/*<Link to="/perfilContratante">*/}
-                        <button type="submit" className="login-botao">Entrar</button><br></br>
-                    {/*</Link>*/}
-                    <spam className="login-texto">Não possue conta?</spam>
+                    <button type="submit" className="login-botao">Entrar</button><br></br>
+                    <span className="login-texto">Não possue conta?</span>
                 </form>
                 <Link to="/Cadastro" className="login-link">
-                    <spam className="login-link">Cadastre-se</spam><br></br>
+                    <span className="login-link">Cadastre-se</span><br></br>
                 </Link>
             </div>
             <img className="login-cachorro" src="src/assets/GoldRoupa.png"/>
