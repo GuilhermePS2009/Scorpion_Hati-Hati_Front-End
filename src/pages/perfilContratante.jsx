@@ -35,6 +35,7 @@ function PerfilContratante() {
   const [form, setForm] = useState(formVazio);
 
   const [vagas, setVagas] = useState([])
+  const [usuario, setUsuario] = useState()
 
   let agora = new Date()
   agora.setHours(agora.getHours() - 3) // Ajustando conforme o fuso horário do Brasil
@@ -51,8 +52,11 @@ function PerfilContratante() {
     localStorage.setItem("vagas", JSON.stringify(vagas));
   }, [vagas]); */
 
+  
+  
   useEffect(() => {
     carregarVagas();
+    setUsuario(JSON.parse(localStorage.getItem("usuario")))
   }, []);
 
   function escolher(e) {
@@ -141,8 +145,8 @@ function PerfilContratante() {
           </label>
 
           <div className="info">
-            <h1>Usuário Contratante</h1>
-            <p>ID: 001</p>
+            <h1>{usuario && usuario.nome}</h1>
+            <p>ID: {usuario && usuario.id}</p>
           </div>
 
           <div className="todo-menu">

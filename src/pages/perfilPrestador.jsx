@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 
 import { useState } from "react";
+=======
+import { useEffect, useState } from "react";
+>>>>>>> 9ca1c68021e021aad8cea813c9d1941e7055abc2
 import { Link } from "react-router-dom";
 import './css/perfilPrestador.css'
 import './css/botao.css'
@@ -15,11 +19,16 @@ const avaliacoes = [
 function PerfilPrestador() {
   const [foto, setFoto] = useState("src/assets/Foto.webp");
   const [menuAberto, setMenuAberto] = useState(false);
+  const [usuario, setUsuario] = useState()
 
   function escolher(e) {
     const arquivo = e.target.files[0];
     if (arquivo) setFoto(URL.createObjectURL(arquivo));
   }
+
+  useEffect(() => {
+    setUsuario(JSON.parse(localStorage.getItem("usuario")))
+  }, [])
 
   return (
     <>
@@ -50,8 +59,8 @@ function PerfilPrestador() {
           </label>
 
           <div className="info">
-            <h1>Usuário Prestador</h1>
-            <p>ID: 001</p>
+            <h1>{usuario && usuario.nome}</h1>
+            <p>ID: {usuario && usuario.id}</p>
           </div>
 
           <div className="todo-menu">
