@@ -3,6 +3,7 @@ import "./css/login.css";
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { jsx } from "react/jsx-runtime";
+import { AxiosError } from "axios";
 
 const formVazio = {
     nome: "",
@@ -26,19 +27,24 @@ function Login() {
 
         try {
             const response = await api.post("http://localhost:8080/usuarios/entrar", dadosLogin)
-            setUsuario(response.data.u)
-            localStorage.setItem("usuario", JSON.stringify(response.data.u))
             
-            console.log(response.data.msg)
+                setUsuario(response.data.u)
+                localStorage.setItem("usuario", JSON.stringify(response.data.u))
 
-            if(response.data.u.tipo == true)
-                navegacao("/perfilContratante")
-            else
-                navegacao("/perfilPrestador")
+                if(response.data.u.tipo == true)
+                    navegacao("/perfilContratante")
+                else
+                    navegacao("/perfilPrestador")
+            
+            
         } catch (err) {
-            console.error("Erro ao entrar:", err);
-            alert("Não foi possível entrar.");
-        }
+            if(err.toString().slice(-3) == "400")
+                alert("Um ou mais campos estão vazios! Certifique-se de preencher todos os campos.") 
+            else if(err.toString().slice(-3) == "401")
+                alert("Senha incorreta!")
+            else if(err.toString().slice(-3) == 404)
+                alert(`O usuário ${dadosLogin.nomeUsuario} não existe! Verifique se digitou o nome corretamente.`)
+        } 
     }
 
     function mudar(e)
