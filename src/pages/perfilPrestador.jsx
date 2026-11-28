@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import './css/perfilPrestador.css'
@@ -27,7 +28,7 @@ function PerfilPrestador() {
           <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
         </Link>
 
-        <Link to="/perfilPrestador">
+        <Link to="/chat">
           <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
@@ -39,9 +40,10 @@ function PerfilPrestador() {
       <main className="conteudo">
         <header className="cabecalho">
           <link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
-/>
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+          />
+
           <label className="foto-perfil">
             <img src={foto} alt="Foto de perfil" />
             <input type="file" accept="image/*" hidden onChange={escolher} />
@@ -64,7 +66,7 @@ function PerfilPrestador() {
             {menuAberto && (
               <div className="aberto" role="menu">
                 <Link to="/cursos">
-                <button type="button" role="menuitem">Cursos</button>
+                  <button type="button" role="menuitem">Cursos</button>
                 </Link>
                 <button type="button" role="menuitem">Editar perfil</button>
                 <button type="button" role="menuitem">Deslogar</button>
@@ -76,19 +78,20 @@ function PerfilPrestador() {
         </header>
 
         <div className="acoes">
-          <Link to="/perfilPrestador" className="btn-chat">
+          <Link to="/chat" className="btn-chat">
             <img src="src/assets/chatFoto.png" alt="" />
             Chat
           </Link>
 
           <div className="calendario" role="img" aria-label="Calendário"></div>
+
           <div className="avaliacoes">
-  {avaliacoes.map((a) => (
-    <div className="avaliacao" key={a.rosto}>
-      <div className="rosto">{a.rosto}</div>
-    </div>
-  ))}
-</div>
+            {avaliacoes.map((a) => (
+              <div className="avaliacao" key={a.rosto}>
+                <div className="rosto">{a.rosto}</div>
+              </div>
+            ))}
+          </div>
 
           {/*<div className="avaliacoes">
             {avaliacoes.map((a) => (

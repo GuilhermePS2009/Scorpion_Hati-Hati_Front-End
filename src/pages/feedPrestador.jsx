@@ -104,6 +104,7 @@ function FeedPrestador() {
   return (
     <>
       <div className="botoes">
+
         <Link to="/feedPrestador">
           <div className="botao botaoSel">
             <img src="src/assets/feedFoto.png" alt="Img da Feed" />
@@ -111,7 +112,8 @@ function FeedPrestador() {
           </div>
         </Link>
 
-        <Link to="/perfilPrestador">
+        {/* BOTÃO CHAT */}
+        <Link to="/chat">
           <div className="botao">
             <img src="src/assets/chatFoto.png" alt="Img do Chat" />
             Chat
@@ -124,9 +126,11 @@ function FeedPrestador() {
             Perfil
           </div>
         </Link>
+
       </div>
 
       <main className="conteudoP">
+
         <input
           type="search"
           placeholder="Pesquisar..."
@@ -135,6 +139,7 @@ function FeedPrestador() {
 
         {/* FILTROS */}
         <div className="filtro-boxP">
+
           <button
             type="button"
             className="filtro-botaoP"
@@ -155,8 +160,10 @@ function FeedPrestador() {
 
           {filtroAberto && (
             <div className="filtro-painelP">
+
               {Object.keys(tiposFiltro).map((tipo) => (
                 <div key={tipo} className="filtro-tipoP">
+
                   <button
                     type="button"
                     className={
@@ -174,6 +181,7 @@ function FeedPrestador() {
 
                   {tipoAberto === tipo && (
                     <div className="filtro-opcoesP">
+
                       {tiposFiltro[tipo].map((op) => (
                         <button
                           type="button"
@@ -189,23 +197,30 @@ function FeedPrestador() {
                           {op}
                         </button>
                       ))}
+
                     </div>
                   )}
+
                 </div>
               ))}
+
             </div>
           )}
+
         </div>
 
         {/* LISTAGEM DE VAGAS E CANDIDATURAS */}
         <div className="lista-vagas">
+
           {vagas.map((v) => {
+
             const candidatura = candidaturas.find(
               (c) => c.vaga?.id === v.id
             );
 
             return (
               <div className="vaga" key={v.id}>
+
                 {v.tipoServico && (
                   <p className="vaga-titulo">
                     {v.tipoServico}
@@ -244,10 +259,14 @@ function FeedPrestador() {
                     ? "Já candidatado"
                     : "Candidatar-se"}
                 </button>
+
               </div>
             );
+
           })}
+
         </div>
+
       </main>
     </>
   );

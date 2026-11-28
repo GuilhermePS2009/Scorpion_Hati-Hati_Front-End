@@ -221,7 +221,7 @@ function FeedContratante() {
           </div>
         </Link>
 
-        <Link to="/perfilContratante">
+        <Link to="/chat">
           <div className="botao">
             <img src="src/assets/chatFoto.png" alt="Chat" />
             Chat

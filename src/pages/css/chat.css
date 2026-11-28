@@ -1,0 +1,476 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.chat-container {
+    display: flex;
+    margin-left: var(--largura-barra, 85px);
+    width: calc(100% - var(--largura-barra, 85px));
+    height: 100vh;
+    min-height: 550px;
+    background: #ffffff;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+/* MENU LATERAL */
+
+.chat-sidebar {
+    width: 85px;
+    min-width: 85px;
+    background: #ffffff;
+    border-right: 2px solid #e1b61c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 5px;
+    gap: 12px;
+}
+
+.sidebar-item {
+    width: 70px;
+    min-height: 70px;
+    border: none;
+    border-radius: 15px;
+    background: transparent;
+    color: #20594e;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 5px;
+    transition: 0.2s;
+}
+
+.sidebar-item img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: #6af6cf;
+    color: #ffffff;
+}
+
+/* LISTA DE CONTATOS */
+
+.chat-contatos {
+    width: 300px;
+    min-width: 260px;
+    border-right: 3px solid #e1b61c;
+    background: #ffffff;
+    overflow-y: auto;
+}
+
+.contatos-header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    border-bottom: 2px solid #e1b61c;
+}
+
+.contatos-header h2 {
+    font-size: 21px;
+    color: #20594e;
+    margin: 0;
+}
+
+.contato-item {
+    width: 100%;
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    gap: 10px;
+    border: none;
+    border-bottom: 1px solid #e1b61c;
+    background: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.contato-item:hover,
+.contato-selecionado {
+    background: #e8f5f1;
+}
+
+.contato-avatar {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #6af6cf;
+    color: #20594e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.contato-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contato-info strong {
+    font-size: 15px;
+    color: #20594e;
+}
+
+.contato-info span {
+    font-size: 12px;
+    color: #777777;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.contato-notificacao {
+    min-width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #e1b61c;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ÁREA DA CONVERSA */
+
+.chat-conversa {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #f8fffc;
+}
+
+.conversa-header {
+    height: 70px;
+    min-height: 70px;
+    background: #6af6cf;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 12px;
+    color: #20594e;
+    border-bottom: 2px solid #e1b61c;
+}
+
+.conversa-header strong {
+    display: block;
+    font-size: 17px;
+}
+
+.conversa-header span {
+    display: block;
+    font-size: 12px;
+    color: #38796a;
+    margin-top: 3px;
+}
+
+.voltar-contatos {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #20594e;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* SOLICITAÇÃO */
+
+.solicitacao-card {
+    margin: 14px;
+    padding: 14px;
+    width: fit-content;
+    min-width: 230px;
+    max-width: calc(100% - 28px);
+    background: #e8f5f1;
+    border: 1px solid #b9d9cf;
+    border-left: 5px solid #e1b61c;
+    border-radius: 14px;
+    color: #20594e;
+}
+
+.solicitacao-card strong {
+    font-size: 15px;
+}
+
+.solicitacao-card p {
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.solicitacao-botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.solicitacao-botoes button {
+    border: none;
+    border-radius: 999px;
+    padding: 8px 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.aceitar {
+    background: #269c75;
+}
+
+.recusar {
+    background: #c94c4c;
+}
+
+.solicitacao-botoes button:hover {
+    opacity: 0.85;
+}
+
+/* MENSAGENS */
+
+.mensagens-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mensagem {
+    max-width: 70%;
+    padding: 11px 15px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.mensagem p {
+    margin: 0;
+    font-size: 14px;
+    color: #20594e;
+}
+
+.mensagem small {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    margin-top: 5px;
+    color: #777777;
+}
+
+.mensagem-enviada {
+    align-self: flex-end;
+    background: #c9f8e9;
+    border-bottom-right-radius: 4px;
+}
+
+.mensagem-recebida {
+    align-self: flex-start;
+    background: #ffffff;
+    border: 1px solid #dcebe5;
+    border-bottom-left-radius: 4px;
+}
+
+.imagem-mensagem {
+    max-width: 250px;
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+/* ARQUIVO SELECIONADO */
+
+.arquivo-selecionado {
+    background: #e8f5f1;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid #b9d9cf;
+}
+
+.arquivo-selecionado span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #20594e;
+}
+
+.arquivo-selecionado button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 999px;
+    background: #6af6cf;
+    color: #20594e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* CAMPO DE ENVIO */
+
+.chat-input-area {
+    min-height: 75px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border-top: 2px solid #e1b61c;
+}
+
+.chat-input-area input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    border: 1px solid #b9d9cf;
+    outline: none;
+    border-radius: 999px;
+    padding: 0 18px;
+    background: #f5f5f5;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.chat-input-area input[type="text"]:focus {
+    border-color: #6af6cf;
+}
+
+.anexo-botao {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #e8f5f1;
+    color: #20594e;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.enviar-botao {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #6af6cf;
+    color: #20594e;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.enviar-botao:hover,
+.anexo-botao:hover {
+    opacity: 0.8;
+}
+
+/* TELA INICIAL */
+
+.chat-vazio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #777777;
+}
+
+.chat-vazio span {
+    font-size: 55px;
+    color: #6af6cf;
+}
+
+.chat-vazio h2 {
+    color: #20594e;
+    font-size: 23px;
+}
+
+.chat-vazio p {
+    font-size: 14px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+    .chat-contatos {
+        width: 250px;
+        min-width: 220px;
+    }
+
+    .mensagem {
+        max-width: 85%;
+    }
+}
+
+@media (max-width: 600px) {
+    .chat-container {
+        margin-left: 0;
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .chat-sidebar {
+        width: 65px;
+        min-width: 65px;
+        padding: 12px 3px;
+    }
+
+    .sidebar-item {
+        width: 55px;
+        min-height: 60px;
+        font-size: 11px;
+    }
+
+    .sidebar-item img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .chat-contatos {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .chat-conversa {
+        display: none;
+    }
+
+    .chat-container.conversa-aberta .chat-contatos,
+    .chat-container.conversa-aberta .chat-sidebar {
+        display: none;
+    }
+
+    .chat-container.conversa-aberta .chat-conversa {
+        display: flex;
+        width: 100%;
+    }
+
+    .chat-container.conversa-aberta .voltar-contatos {
+        display: block;
+    }
+
+    .mensagem {
+        max-width: 90%;
+    }
+}

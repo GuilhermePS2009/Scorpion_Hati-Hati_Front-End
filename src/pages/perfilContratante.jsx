@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import './css/perfilContratante.css'
@@ -123,7 +124,7 @@ function PerfilContratante() {
           <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
         </Link>
 
-        <Link to="/perfilContratante">
+        <Link to="/chat">
           <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
@@ -156,7 +157,7 @@ function PerfilContratante() {
             {menuAberto && (
               <div className="aberto" role="menu">
                 <Link to="/cursos">
-                <button type="button" role="menuitem">Cursos</button>
+                  <button type="button" role="menuitem">Cursos</button>
                 </Link>
                 <button type="button" role="menuitem">Editar perfil</button>
                 <button type="button" role="menuitem">Deslogar</button>
@@ -168,18 +169,20 @@ function PerfilContratante() {
         </header>
 
         <div className="acoes">
-          <Link to="/perfilContratante" className="btn-chat">
+          <Link to="/chat" className="btn-chat">
             <img src="src/assets/chatFoto.png" alt="" />
             Chat
           </Link>
+
           <div className="calendario" role="img" aria-label="Calendário"></div>
+
           <div className="avaliacoes">
-  {avaliacoes.map((a) => (
-    <div className="avaliacao" key={a.rosto}>
-      <div className="rosto">{a.rosto}</div>
-    </div>
-  ))}
-</div>
+            {avaliacoes.map((a) => (
+              <div className="avaliacao" key={a.rosto}>
+                <div className="rosto">{a.rosto}</div>
+              </div>
+            ))}
+          </div>
         </div>
 
         <section className="anexos">
@@ -200,8 +203,6 @@ function PerfilContratante() {
                 {v.valor && <p>Valor: R${v.valor}</p>}
                 {v.localizacao && <p>Local: {v.localizacao}</p>}
                 {v.descricaoServicoVaga && <p>Descrição: {v.descricaoServicoVaga}</p>}
-
-
 
                 {/*{v.dataHoraVaga && (
                   <span>Data e hora do serviço: {new Date(v.dataHoraVaga).toLocaleString("pt-BR")}</span>
@@ -225,6 +226,7 @@ function PerfilContratante() {
                   </span>
                 )}
                 {v.descricaoServicoVaga && <p>Descrição: {v.descricaoServicoVaga}</p>}*/}
+
                 <button type="button" onClick={() => excluir(v.id)}>
                   Excluir
                 </button>
@@ -249,7 +251,7 @@ function PerfilContratante() {
 
               <label>
                 Data e horário:
-                <input name="dataHora" type="datetime-local" value={form.dataHora}  min={tempoMin} onChange={mudar} required/>
+                <input name="dataHora" type="datetime-local" value={form.dataHora} min={tempoMin} onChange={mudar} required/>
               </label>
 
               <label>
@@ -284,7 +286,7 @@ function PerfilContratante() {
 
               <label>
                 Observações:
-                <textarea name="observacao" rows="3" value={form.observacao} onChange={mudar} defaultValue="Nenhuma"/>
+                <textarea name="observacao" rows="3" value={form.observacao} defaultValue="Nenhuma"/>
               </label>
 
               <div className="modal-botoes">
@@ -302,4 +304,3 @@ function PerfilContratante() {
 }
 
 export default PerfilContratante
-
