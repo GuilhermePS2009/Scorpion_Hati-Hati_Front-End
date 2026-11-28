@@ -61,7 +61,7 @@ function Login() {
                     <input className="login-input" name="senha" type="password" placeholder="Senha" onChange={mudar}/>
 
                     <button type="submit" className="login-botao">Entrar</button><br></br>
-                    <span className="login-texto">Não possue conta?</span>
+                    <span className="login-texto">Não possui conta?</span>
                 </form>
                 <Link to="/Cadastro" className="login-link">
                     <span className="login-link">Cadastre-se</span><br></br>

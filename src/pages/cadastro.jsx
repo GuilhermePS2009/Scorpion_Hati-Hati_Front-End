@@ -61,14 +61,31 @@ function cadastro() {
         <p className="um">Cadastro</p>
 
         <form onSubmit={enviar}>
-        <label>Nome de usuário: </label> <input type="text" name="nome" onChange={mudar} required /><br/>
-        <label>Email: </label><input type="text" name="email" onChange={mudar} required/><br/>
-        <label>Senha: </label> <input type="password" name="senha" onChange={mudar} required /><br/>
-        <label>Cidade: </label><input type="text" name="cidade" onChange={mudar} required/> <br/>
-        <label>Estado: </label>
-        <select name="estado" onChange={mudar} required>
-          <option selected disabled>Selecione</option>
-            <option value="AC">Acre</option>
+          <div className="campo">
+            <label>Nome de usuário:</label>
+            <input type="text" name="nome" onChange={mudar} required />
+          </div>
+
+          <div className="campo">
+            <label>E-mail:</label>
+            <input type="text" name="email" onChange={mudar} required />
+          </div>
+
+          <div className="campo">
+            <label>Senha:</label>
+            <input type="password" name="senha" onChange={mudar} required />
+          </div>
+
+          <div className="campo">
+            <label>Cidade:</label>
+            <input type="text" name="cidade" onChange={mudar} required />
+          </div>
+
+          <div className="campo">
+            <label>Estado:</label>
+            <select name="estado" onChange={mudar} required defaultValue="">
+              <option value="" disabled>Selecione</option>
+              <option value="AC">Acre</option>
             <option value="AL">Alagoas</option>
             <option value="AP">Amapá</option>
             <option value="AM">Amazonas</option>
@@ -95,20 +112,28 @@ function cadastro() {
             <option value="SP">São Paulo</option>
             <option value="SE">Sergipe</option>
             <option value="TO">Tocantins</option>
-        </select><br/>
-        <label >CEP: </label><input type="text" name="cep" onChange={mudar} required /> <br/>
-        <input type="radio" name="tipo" value="Contratante" onChange={mudarCheckbox}/>
-        <label>Contratante</label>
-        <br/>
 
-        <input type="radio" name="tipo" value="Prestador" onChange={mudarCheckbox}/>
-        <label>Prestador</label>
-        <br/>
+            </select>
+          </div>
 
-        <button type="submit">Criar</button>
-        <Link to="/Login" className="cadastro-link">
-          <spam>Fazer login</spam><br></br>
-        </Link>
+          <div className="campo">
+            <label>CEP:</label>
+            <input type="text" name="cep" onChange={mudar} required />
+          </div>
+
+          <div className="opcao">
+            <input type="radio" id="tipo-contratante" name="tipo" value="Contratante" onChange={mudarCheckbox} />
+            <label htmlFor="tipo-contratante">Contratante</label>
+          </div>
+
+          <div className="opcao">
+            <input type="radio" id="tipo-prestador" name="tipo" value="Prestador" onChange={mudarCheckbox} />
+            <label htmlFor="tipo-prestador">Prestador</label>
+          </div>
+
+          <button type="submit">Criar</button>
+
+          <Link to="/Login" className="cadastro-link">Fazer login</Link>
         </form>
       </div>
     </>
