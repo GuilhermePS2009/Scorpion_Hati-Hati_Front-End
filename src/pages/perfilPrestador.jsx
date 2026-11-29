@@ -115,7 +115,9 @@ function formatarTamanho(bytes) {
             Chat
           </Link>
 
+          <Link to="/calendario">
           <div className="calendario" role="img" aria-label="Calendário"></div>
+          </Link>
           <div className="avaliacoes">
   {avaliacoes.map((a) => (
     <div className="avaliacao" key={a.rosto}>
