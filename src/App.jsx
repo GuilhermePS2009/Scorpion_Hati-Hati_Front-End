@@ -14,11 +14,13 @@ import Cursos from './pages/cursos';
 import Calendario from './pages/calendario';
 import Folgas from "./pages/folgas";
 import Agendamentos from './pages/agendamentos';
+import Chat from "./pages/chat";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/chat" element={<Chat />} />
         <Route path="/" element={<Navigate to="/login" replace />} />
 
         <Route path="/cadastro" element={<Cadastro />} />

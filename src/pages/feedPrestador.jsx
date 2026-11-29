@@ -11,6 +11,14 @@ const tiposFiltro = {
 
 function FeedPrestador() {
   const [vagas, setVagas] = useState([]);
+  useEffect(() => {
+  const usuarioSalvo = JSON.parse(
+    localStorage.getItem("usuario") || "null"
+  );
+
+  console.log("ID do usuário:", usuarioSalvo?.id);
+  console.log("Tipo do usuário:", usuarioSalvo?.tipo);
+}, []);
 
   // estados do filtro (precisam ficar DENTRO do componente)
   const [filtroAberto, setFiltroAberto] = useState(false);
