@@ -63,7 +63,7 @@ function Login() {
             <div className="login-card">
                 <form onSubmit={entrar}>
                     <span className="login-card-titulo">Login</span>
-                    <input className="login-input" name="nome" type="text" placeholder="E-mail" onChange={mudar}/>
+                    <input className="login-input" name="nome" type="text" placeholder="Nome de Usuário" onChange={mudar}/>
                     <input className="login-input" name="senha" type="password" placeholder="Senha" onChange={mudar}/>
 
                     <button type="submit" className="login-botao">Entrar</button><br></br>
