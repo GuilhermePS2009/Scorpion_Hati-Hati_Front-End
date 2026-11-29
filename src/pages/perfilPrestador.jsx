@@ -72,8 +72,9 @@ function PerfilPrestador() {
                 <button type="button" role="menuitem">Cursos</button>
                 </Link>
                 <button type="button" role="menuitem">Editar perfil</button>
+                <Link to="/login">
                 <button type="button" role="menuitem">Deslogar</button>
-                <hr />
+                </Link>
                 <button type="button" role="menuitem" className="perigo">Excluir perfil</button>
               </div>
             )}

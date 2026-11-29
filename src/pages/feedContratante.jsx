@@ -264,28 +264,22 @@ function FeedContratante() {
         </div>
 
         
-        <div>
+        <div className="lista-prestadores">
           {prestadores.map((p) => (
-            <div key={p.id}>
-              {p.nome && <p>Nome: {p.nome}</p>}
+            <div className="prestador" key={p.id}>
+              <p className="prestador-titulo">{p.nome || "Prestador"}</p>
 
-              {p.estado && (
-                <p>
-                  Estado: {siglaParaEstado[p.estado] || p.estado}
-                </p>
-              )}
+              <div className="prestador-info">
+                {p.estado && (
+                  <p>Estado: {siglaParaEstado[p.estado] || p.estado}</p>
+                )}
 
-              {p.cidade && <p>Cidade: {p.cidade}</p>}
+                {p.cidade && <p>Cidade: {p.cidade}</p>}
 
-              {p.avaliacoes ? (
-                <p>Nota: {p.avaliacoes}</p>
-              ) : (
-                <p>Nota: Não avaliado</p>
-              )}
+                <p>Nota: {p.avaliacoes ? p.avaliacoes : "Não avaliado"}</p>
 
-              {p.cep && <p>CEP: {p.cep}</p>}
-
-              <br />
+                {p.cep && <p>CEP: {p.cep}</p>}
+              </div>
             </div>
           ))}
         </div>
