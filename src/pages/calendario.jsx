@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import "./css/calendario.css";
 
-const ID_PRESTADOR = 2; // Prestador de teste
-
 function Icone({ nome, tamanho = 24 }) {
   const propriedades = {
     width: tamanho,
@@ -96,6 +94,20 @@ function chaveData(data) {
 export default function Calendario() {
   const navigate = useNavigate();
 
+
+  const [idPrestador] = useState(() => {
+    try {
+      const usuario = JSON.parse(
+        localStorage.getItem("usuario") || "null"
+      );
+
+      return usuario?.tipo === false ? usuario.id : null;
+    } catch {
+      return null;
+    }
+  });
+
+
   const [agendamentos, setAgendamentos] = useState([]);
   const [folgas, setFolgas] = useState([]);
   const [erroAgendamentos, setErroAgendamentos] = useState("");
@@ -110,10 +122,15 @@ export default function Calendario() {
   useEffect(() => {
     let ativo = true;
 
+          if (!idPrestador) {
+        setErroAgendamentos("Entre com uma conta de prestador.");
+        return;
+      }
+
     async function carregarDados() {
       try {
         const resposta = await api.get(
-          `/agendamentos/prestador/${ID_PRESTADOR}`
+          `/agendamentos/prestador/${idPrestador}`
         );
 
         if (ativo) {
@@ -132,7 +149,7 @@ export default function Calendario() {
 
       try {
         const resposta = await api.get(
-          `/folgas/prestador/${ID_PRESTADOR}`
+          `/folgas/prestador/${idPrestador}`
         );
 
         if (ativo) {
@@ -155,7 +172,7 @@ export default function Calendario() {
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [idPrestador]);
 
   const mes = dataAtual.getMonth();
   const ano = dataAtual.getFullYear();

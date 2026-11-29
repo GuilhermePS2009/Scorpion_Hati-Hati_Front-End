@@ -1,7 +1,8 @@
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./css/chat.css";
+import api from "../services/api";
 
 const contatosIniciais = [
     {
@@ -73,10 +74,57 @@ export default function Chat() {
         ? "/perfilPrestador"
         : "/perfilContratante";
 
-    const [contatos, setContatos] = useState(contatosIniciais);
+    const [contatos, setContatos] = useState([]);
     const [contatoSelecionado, setContatoSelecionado] = useState(null);
     const [mensagem, setMensagem] = useState("");
     const [arquivo, setArquivo] = useState(null);
+
+        useEffect(() => {
+            async function carregarCandidaturas() {
+                if (tipoUsuario !== "contratante") return;
+
+                try {
+                    const usuarioSalvo = JSON.parse(
+                        localStorage.getItem("usuario") || "null"
+                    );
+
+                    if (!usuarioSalvo?.id || usuarioSalvo.tipo !== true) {
+                        console.log("Entre como contratante.");
+                        return;
+                    }
+
+                    const resposta = await api.get(
+                        `/candidaturas/contratante/${usuarioSalvo.id}`
+                    );
+
+                    const contatosReais = resposta.data.map((candidatura) => ({
+                        id: candidatura.id,
+                        candidaturaId: candidatura.id,
+                        nome: candidatura.prestador?.nome || "Prestador",
+                        servico: candidatura.vaga?.tipoServico || "Serviço",
+                        notificacoes: candidatura.status === "PENDENTE" ? 1 : 0,
+                        status:
+                            candidatura.status === "PENDENTE"
+                                ? "Pendente"
+                                : candidatura.status === "ACEITA"
+                                ? "Aceito"
+                                : "Recusado",
+                        mensagens: []
+                    }));
+
+                    setContatos(contatosReais);
+                    console.log(
+                        "Candidaturas carregadas:",
+                        contatosReais.length
+                    );
+                } catch (erro) {
+                    console.error("Erro ao carregar candidaturas:", erro);
+                }
+            }
+
+            carregarCandidaturas();
+        }, [tipoUsuario]);
+
 
     const imagemRef = useRef(null);
     const arquivoRef = useRef(null);
@@ -162,19 +210,69 @@ export default function Chat() {
         setArquivo(null);
     }
 
-    function alterarStatus(novoStatus) {
-        setContatos(lista =>
-            lista.map(item =>
-                item.id === contatoSelecionado.id
-                    ? { ...item, status: novoStatus }
-                    : item
-            )
-        );
+   
+    async function alterarStatus(novoStatus) {
+        if (!contatoSelecionado?.candidaturaId) return;
 
-        setContatoSelecionado(atual => ({
-            ...atual,
-            status: novoStatus
-        }));
+        let usuarioSalvo;
+
+        try {
+            usuarioSalvo = JSON.parse(
+                localStorage.getItem("usuario") || "null"
+            );
+        } catch {
+            alert("Faça login novamente.");
+            return;
+        }
+
+        if (!usuarioSalvo?.id || usuarioSalvo.tipo !== true) {
+            alert("Entre com uma conta de contratante.");
+            return;
+        }
+
+        const idCandidatura = contatoSelecionado.candidaturaId;
+        const idContratante = usuarioSalvo.id;
+
+        const acao = novoStatus === "Aceito"
+            ? "aceitar"
+            : "recusar";
+
+        try {
+            const resposta = await api.post(
+                `/candidaturas/${idCandidatura}/${acao}/contratante/${idContratante}`
+            );
+
+            const statusAtualizado =
+                resposta.data.status === "ACEITA"
+                    ? "Aceito"
+                    : resposta.data.status === "RECUSADA"
+                    ? "Recusado"
+                    : "Pendente";
+
+            setContatos(lista =>
+                lista.map(contato =>
+                    contato.id === idCandidatura
+                        ? { ...contato, status: statusAtualizado }
+                        : contato
+                )
+            );
+
+            setContatoSelecionado(atual =>
+                atual?.id === idCandidatura
+                    ? { ...atual, status: statusAtualizado }
+                    : atual
+            );
+
+            alert(
+                statusAtualizado === "Aceito"
+                    ? "Candidatura aceita! Agendamento criado."
+                    : "Candidatura recusada."
+            );
+
+        } catch (erro) {
+            console.error("Erro ao responder candidatura:", erro);
+            alert("Não foi possível atualizar a candidatura.");
+        }
     }
 
     return (
@@ -272,8 +370,7 @@ export default function Chat() {
                             <strong>{contatoSelecionado.servico}</strong>
 
                             <p>Status: {contatoSelecionado.status}</p>
-
-                            {contatoSelecionado.status === "Pendente" && (
+                                {contatoSelecionado.status === "Pendente" && (
                                 <div className="solicitacao-botoes">
 
                                     <button

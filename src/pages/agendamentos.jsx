@@ -172,10 +172,19 @@ export default function Agendamentos() {
 
     async function carregarAgendamentos() {
       try {
-        const resposta = await fetch(
-          "http://localhost:8080/agendamentos/prestador/2",
-          { signal: controlador.signal }
-        );
+            const usuarioSalvo = JSON.parse(
+              localStorage.getItem("usuario") || "null"
+            );
+
+            if (!usuarioSalvo?.id || usuarioSalvo.tipo !== false) {
+              throw new Error("Entre com uma conta de prestador.");
+            }
+
+            const resposta = await fetch(
+              `http://localhost:8080/agendamentos/prestador/${usuarioSalvo.id}`,
+              { signal: controlador.signal }
+            );
+
 
         if (!resposta.ok) {
           throw new Error("Erro ao buscar agendamentos");

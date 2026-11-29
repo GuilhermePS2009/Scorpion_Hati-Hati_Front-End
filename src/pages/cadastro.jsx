@@ -36,14 +36,22 @@ function cadastro() {
   async function enviar(e){
     e.preventDefault()
 
-    const novoUsuario = {
-      nome: form.nome,
-      senha: form.senha,
-      cidade: form.cidade,
-      estado: form.estado,
-      cep: form.cep,
-      tipo: form.tipo
-    }
+    
+      const cepLimpo = form.cep.replace(/\D/g, "");
+
+      if (cepLimpo.length !== 8) {
+        alert("O CEP deve conter exatamente 8 números.");
+        return;
+      }
+
+      const novoUsuario = {
+        nome: form.nome,
+        senha: form.senha,
+        cidade: form.cidade,
+        estado: form.estado,
+        cep: cepLimpo,
+        tipo: form.tipo
+      };
 
     try {
       if (form.tipo == true) // contratante
@@ -131,18 +139,48 @@ function cadastro() {
 
           <div className="campo">
             <label>CEP:</label>
-            <input type="text" name="cep" onChange={mudar} required />
+            
+              <input
+                type="text"
+                name="cep"
+                placeholder="00000-000"
+                maxLength={9}
+                inputMode="numeric"
+                onChange={mudar}
+                required
+              />
+
           </div>
 
-          <div className="opcao">
-            <input type="radio" id="tipo-contratante" name="tipo" value="Contratante" onChange={mudarCheckbox} />
-            <label htmlFor="tipo-contratante">Contratante</label>
-          </div>
+          
+            <div className="opcao">
+              <input
+                type="radio"
+                id="tipo-contratante"
+                name="tipo"
+                value="Contratante"
+                onChange={mudarCheckbox}
+                required
+              />
+              <label htmlFor="tipo-contratante">
+                Contratante
+              </label>
+            </div>
 
-          <div className="opcao">
-            <input type="radio" id="tipo-prestador" name="tipo" value="Prestador" onChange={mudarCheckbox} />
-            <label htmlFor="tipo-prestador">Prestador</label>
-          </div>
+            <div className="opcao">
+              <input
+                type="radio"
+                id="tipo-prestador"
+                name="tipo"
+                value="Prestador"
+                onChange={mudarCheckbox}
+                required
+              />
+              <label htmlFor="tipo-prestador">
+                Prestador
+              </label>
+            </div>
+
 
           <button type="submit">Criar</button>
 
