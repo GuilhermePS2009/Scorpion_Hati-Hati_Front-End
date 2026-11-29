@@ -22,8 +22,9 @@ function PerfilPrestador() {
   }
 
   useEffect(() => {
-    setUsuario(JSON.parse(localStorage.getItem("usuario")))
-  }, [])
+    if(usuario)
+      carregarVagas(usuario.id);
+  }, [usuario])
 
   return (
     <>
