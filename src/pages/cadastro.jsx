@@ -134,16 +134,25 @@ function cadastro() {
             <input type="text" name="cep" onChange={mudar} required />
           </div>
 
-          <div className="opcao">
-            <input type="radio" id="tipo-contratante" name="tipo" value="Contratante" onChange={mudarCheckbox} />
-            <label htmlFor="tipo-contratante">Contratante</label>
-          </div>
+          <p className="opcoes-titulo">Eu sou</p>
 
-          <div className="opcao">
-            <input type="radio" id="tipo-prestador" name="tipo" value="Prestador" onChange={mudarCheckbox} />
-            <label htmlFor="tipo-prestador">Prestador</label>
-          </div>
+          <div className="opcoes">
+            <div className="opcao">
+              <input type="radio" id="tipo-contratante" name="tipo" value="Contratante" onChange={mudarCheckbox} />
+              <label htmlFor="tipo-contratante">
+                Contratante
+                <small>Quero contratar serviços</small>
+              </label>
+            </div>
 
+            <div className="opcao">
+              <input type="radio" id="tipo-prestador" name="tipo" value="Prestador" onChange={mudarCheckbox} />
+              <label htmlFor="tipo-prestador">
+                Prestador
+                <small>Quero oferecer meus serviços</small>
+              </label>
+            </div>
+          </div>
           <button type="submit">Criar</button>
 
           <Link to="/Login" className="cadastro-link">Fazer login</Link>
