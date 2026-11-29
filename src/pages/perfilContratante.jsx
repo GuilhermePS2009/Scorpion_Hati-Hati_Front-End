@@ -18,10 +18,14 @@ const formVazio = {
   duracao: "",
   valor: "",
   localizacao: "",
+  nomeContratante: "",
   pessoaCuidada: "",
   idadePessoaCuidada: "",
   observacao: "",
 };
+
+// TODO: trocar pelo id do contratante logado
+const ID_CONTRATANTE = 1;
 
 function PerfilContratante() {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -50,13 +54,9 @@ function PerfilContratante() {
   
   
   useEffect(() => {
+    carregarVagas();
     setUsuario(JSON.parse(localStorage.getItem("usuario")))
   }, []);
-  
-  useEffect(() => {
-    if(usuario)
-      carregarVagas(usuario.id);
-  }, [usuario])
 
   function escolher(e) {
     const arquivo = e.target.files[0];
@@ -74,9 +74,9 @@ function PerfilContratante() {
     setAberto(false);
   }*/
 
-  function carregarVagas(idContratante) {
+  function carregarVagas() {
     api
-      .get(`/vagas/contratante/${idContratante}`)
+      .get("/vagas/GetAll")
       .then((response) => setVagas(response.data))
       .catch((err) => console.error("Ops! Ocorreu um erro: " + err));
   }
@@ -105,13 +105,13 @@ function PerfilContratante() {
       pessoaCuidada: form.pessoaCuidada,
       idadePessoaCuidada: form.idadePessoaCuidada !== "" ? Number(form.idadePessoaCuidada) : 0,
       descricaoServicoVaga: form.observacao,
-      nomeContratante: usuario.nome,
-      idContratante: { id: usuario.id }, 
+      nomeContratante: form.nomeContratante,
+      idContratante: { id: ID_CONTRATANTE }, // ajustar o "1" para o id apropriado
     };  
     
     try {
       await api.post("/vagas/criar", novaVaga); // ajuste a rota
-      carregarVagas(usuario.id);                           // recarrega a lista do banco
+      carregarVagas();                           // recarrega a lista do banco
       setForm(formVazio);
       setAberto(false);
     }catch (err) {
@@ -163,8 +163,9 @@ function PerfilContratante() {
                 <button type="button" role="menuitem">Cursos</button>
                 </Link>
                 <button type="button" role="menuitem">Editar perfil</button>
+                <Link to="/login">
                 <button type="button" role="menuitem">Deslogar</button>
-                <hr />
+                </Link>
                 <button type="button" role="menuitem" className="perigo">Excluir perfil</button>
               </div>
             )}
@@ -269,6 +270,11 @@ function PerfilContratante() {
               <label>
                 Localização:
                 <input name="localizacao" value={form.localizacao} onChange={mudar} required/>
+              </label>
+
+              <label>
+                Contratante:
+                <input name="nomeContratante" value={form.nomeContratante} onChange={mudar} required/>
               </label>
 
               <label>

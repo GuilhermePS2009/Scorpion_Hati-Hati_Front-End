@@ -182,3 +182,53 @@
 .campos-nova-vaga textarea {
   min-height: 80px;
 }
+
+/* ===== LISTA DE PRESTADORES (cards) ===== */
+.lista-prestadores {
+  color: #fff;
+  grid-column: 1 / -1;              /* ocupa a linha toda, abaixo da pesquisa */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4vw;
+  align-items: start;
+}
+
+.lista-prestadores .prestador {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: none;
+  border-radius: 1.2vw;
+  background: #4db89c;              /* verde do corpo do card */
+  padding: 6px;
+}
+
+.lista-prestadores .prestador-titulo {
+  margin: 0;
+  height: 4.2vw;
+  width: calc(100% + 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--amarelo, #e0b020);
+  color: var(--branco, #fff);
+  font-size: 2vw;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+  left: -6px;
+  top: -6px;
+}
+
+.lista-prestadores .prestador-info {
+  flex: 1;
+  padding: 1vw 1.2vw 0.8vw;
+  color: var(--branco, #fff);
+}
+
+.lista-prestadores .prestador-info p {
+  margin: 0 0 0.5vw;
+  font-size: 1.5vw;
+  line-height: 1.25;
+  word-break: break-word;
+}
