@@ -1,0 +1,108 @@
+/* área ao lado da barra lateral */
+.cursos-conteudo {
+  margin-left: var(--largura-barra);
+  padding: 32px 40px 48px;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cursos-titulo {
+  margin: 0 0 6px;
+  font-size: 32px;
+  color: #0f7a68;
+}
+
+.cursos-subtitulo {
+  margin: 0 0 28px;
+  font-size: 16px;
+  color: #5b6b67;
+}
+
+/* título de cada categoria, com a linha dourada do mockup */
+.cursos-categoria {
+  margin-bottom: 34px;
+}
+
+.cursos-categoria h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  font-size: 22px;
+  color: #0f7a68;
+  border-bottom: 3px solid #e0b020;
+}
+
+/* grade responsiva de cards */
+.cursos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* card */
+.curso-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: #4db89c;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.curso-card:hover {
+  transform: translateY(-4px);
+  background: #3fa88c;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.curso-card:focus-visible {
+  outline: 3px solid #e0b020;
+  outline-offset: 2px;
+}
+
+/* etiqueta com a plataforma */
+.curso-plataforma {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #e0b020;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.curso-nome {
+  flex: 1;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.curso-acessar {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #e69500;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.curso-card:hover .curso-acessar {
+  text-decoration: underline;
+}
+
+/* celular */
+@media (max-width: 600px) {
+  .cursos-conteudo {
+    padding: 20px 16px 40px;
+  }
+
+  .cursos-titulo {
+    font-size: 26px;
+  }
+}
