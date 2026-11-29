@@ -24,9 +24,6 @@ const formVazio = {
   observacao: "",
 };
 
-// TODO: trocar pelo id do contratante logado
-const ID_CONTRATANTE = 1;
-
 function PerfilContratante() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [foto, setFoto] = useState("src/assets/Foto.webp");
@@ -55,9 +52,12 @@ function PerfilContratante() {
   
   useEffect(() => {
     carregarVagas();
+  }, [usuario]);
+  
+  useEffect(() => {
     setUsuario(JSON.parse(localStorage.getItem("usuario")))
-  }, []);
-
+  }, [])
+  
   function escolher(e) {
     const arquivo = e.target.files[0];
     if (arquivo) setFoto(URL.createObjectURL(arquivo));
@@ -75,10 +75,13 @@ function PerfilContratante() {
   }*/
 
   function carregarVagas() {
-    api
-      .get("/vagas/GetAll")
-      .then((response) => setVagas(response.data))
-      .catch((err) => console.error("Ops! Ocorreu um erro: " + err));
+    if(usuario)
+    {
+      api
+        .get(`/vagas/contratante/${usuario.id}`)
+        .then((response) => setVagas(response.data))
+        .catch((err) => console.error("Ops! Ocorreu um erro: " + err));
+    }
   }
 
   async function excluir(id) {
@@ -105,8 +108,8 @@ function PerfilContratante() {
       pessoaCuidada: form.pessoaCuidada,
       idadePessoaCuidada: form.idadePessoaCuidada !== "" ? Number(form.idadePessoaCuidada) : 0,
       descricaoServicoVaga: form.observacao,
-      nomeContratante: form.nomeContratante,
-      idContratante: { id: ID_CONTRATANTE }, // ajustar o "1" para o id apropriado
+      nomeContratante: usuario.nome,
+      idContratante: { id: usuario.id }, // ajustar o "1" para o id apropriado
     };  
     
     try {

@@ -1,8 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import './css/cadastro.css'
 import { useState, useEffect } from "react";
 import api from "../services/api";
-
 
 
 const formVazio = {
@@ -16,6 +15,7 @@ const formVazio = {
 
 function cadastro() {
   const [form, setForm] = useState(formVazio)
+  const navegacao = useNavigate()
 
   function mudar(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -46,12 +46,18 @@ function cadastro() {
 
     try {
       if (form.tipo == true) // contratante
+      {
         await api.post("http://localhost:8080/contratantes/cadastrar", novoUsuario)
+        navegacao("/perfilContratante")
+      }
       else // prestador
+      {
         await api.post("http://localhost:8080/prestadores/cadastrar", novoUsuario)
-    } catch (err) {
-      console.error("Erro ao criar vaga:", err);
-      alert("Não foi possível criar a vaga.");
+        navegacao("/perfilPrestador")
+      }
+      } catch (err) {
+      console.error("Erro ao criar o usuário:", err);
+      alert("Não foi possível criar o usuário.");
     }
   }
 
