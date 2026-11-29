@@ -15,6 +15,7 @@ const formVazio = {
 
 function cadastro() {
   const [form, setForm] = useState(formVazio)
+  const [usuario, setUsuario] = useState()
   const navegacao = useNavigate()
 
   function mudar(e) {
@@ -47,12 +48,18 @@ function cadastro() {
     try {
       if (form.tipo == true) // contratante
       {
-        await api.post("http://localhost:8080/contratantes/cadastrar", novoUsuario)
+        const response = await api.post("http://localhost:8080/contratantes/cadastrar", novoUsuario)
+        setUsuario(response.data)
+        localStorage.setItem("usuario", JSON.stringify(response.data))
+
         navegacao("/perfilContratante")
       }
       else // prestador
       {
-        await api.post("http://localhost:8080/prestadores/cadastrar", novoUsuario)
+        const response = await api.post("http://localhost:8080/prestadores/cadastrar", novoUsuario)
+        setUsuario(response.data)
+        localStorage.setItem("usuario", JSON.stringify(response.data))
+        
         navegacao("/perfilPrestador")
       }
       } catch (err) {

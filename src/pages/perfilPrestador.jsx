@@ -50,9 +50,8 @@ function formatarTamanho(bytes) {
   }
 
   useEffect(() => {
-    if(usuario)
-      carregarVagas(usuario.id);
-  }, [usuario])
+    setUsuario(JSON.parse(localStorage.getItem("usuario")))
+  }, [])
 
   return (
     <>
