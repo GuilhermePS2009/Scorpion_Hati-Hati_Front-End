@@ -117,3 +117,89 @@
   background: #fdecec;
   color: #b71c1c;
 }
+
+/* ===== ANEXOS: lista de arquivos ===== */
+.lista-anexos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.anexo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #9aeae6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 75, 70, 0.1);
+}
+
+/* miniatura ou extensão */
+.anexo-previa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e2f8f8;
+  text-decoration: none;
+}
+
+.anexo-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.anexo-extensao {
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #00776b;
+}
+
+.anexo-nome {
+  width: 100%;
+  margin: 4px 0 0;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #003e3c;
+}
+
+.anexo-tamanho {
+  font-size: 0.8rem;
+  color: #8a8a8a;
+}
+
+/* botão de remover */
+.anexo-remover {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.anexo-remover:hover {
+  background: #d32f2f;
+}

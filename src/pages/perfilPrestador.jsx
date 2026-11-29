@@ -12,9 +12,37 @@ const avaliacoes = [
 ];
 
 function PerfilPrestador() {
+  const [anexos, setAnexos] = useState([]);
   const [foto, setFoto] = useState("src/assets/Foto.webp");
   const [menuAberto, setMenuAberto] = useState(false);
   const [usuario, setUsuario] = useState()
+
+  function adicionarAnexos(e) {
+  const novos = Array.from(e.target.files).map((arquivo) => ({
+    id: `${Date.now()}-${Math.random()}`,
+    nome: arquivo.name,
+    tipo: arquivo.type,
+    tamanho: arquivo.size,
+    url: URL.createObjectURL(arquivo),
+  }));
+
+  setAnexos((atual) => [...atual, ...novos]);
+  e.target.value = ""; // permite escolher o mesmo arquivo de novo
+}
+
+function removerAnexo(id) {
+  setAnexos((atual) => {
+    const alvo = atual.find((a) => a.id === id);
+    if (alvo) URL.revokeObjectURL(alvo.url);
+    return atual.filter((a) => a.id !== id);
+  });
+}
+
+function formatarTamanho(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
 
   function escolher(e) {
     const arquivo = e.target.files[0];
@@ -110,9 +138,37 @@ function PerfilPrestador() {
         <section className="anexos">
           <label>
             <img src="src/assets/adicionarFoto.png" alt="Adicionar anexo" />
-            <input type="file" multiple hidden />
+            <input type="file" multiple hidden onChange={adicionarAnexos} />
             <span>Anexos</span>
           </label>
+
+          <div className="lista-anexos">
+            {anexos.map((a) => (
+              <div className="anexo" key={a.id}>
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="anexo-previa">
+                  {a.tipo.startsWith("image/") ? (
+                    <img src={a.url} alt={a.nome} />
+                  ) : (
+                    <span className="anexo-extensao">
+                      {a.nome.split(".").pop().slice(0, 4)}
+                    </span>
+                  )}
+                </a>
+
+                <p className="anexo-nome" title={a.nome}>{a.nome}</p>
+                <span className="anexo-tamanho">{formatarTamanho(a.tamanho)}</span>
+
+                <button
+                  type="button"
+                  className="anexo-remover"
+                  onClick={() => removerAnexo(a.id)}
+                  aria-label={`Remover ${a.nome}`}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
         </section>
       </main>
     </>
