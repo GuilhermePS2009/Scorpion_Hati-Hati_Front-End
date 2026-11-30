@@ -217,3 +217,75 @@
 .overlay .modal .salvar:hover {
   background: #0a5547;
 }
+/* ===== LISTA DE VAGAS (modelo verde água) ===== */
+.lista-vagas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.vaga {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 20px;
+  background: #fff;
+  border: 2px solid #6af6cf;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(106, 246, 207, 0.35);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vaga:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(106, 246, 207, 0.55);
+}
+
+.vaga p {
+  margin: 0;
+  padding: 0 22px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #3a4a46;
+  word-break: break-word;
+}
+
+/* cabeçalho aqua: o primeiro item (Contratante) vira o título */
+.vaga p:first-child {
+  padding: 16px 22px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #6af6cf, #3fe0b5);
+  color: #064d3f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* linhas alternadas com um fundo bem clarinho */
+.vaga p:nth-child(even):not(:first-child) {
+  background: #effdf9;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* botão Excluir */
+.vaga button {
+  align-self: flex-end;
+  margin: 14px 22px 0 0;
+  padding: 9px 22px;
+  border: 2px solid #6af6cf;
+  border-radius: 999px;
+  background: #fff;
+  color: #0d6b5a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.vaga button:hover {
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
