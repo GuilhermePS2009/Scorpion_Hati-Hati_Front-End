@@ -130,7 +130,7 @@ function PerfilContratante() {
           <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
         </Link>
 
-        <Link to="/perfilContratante">
+        <Link to="/chat">
           <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
