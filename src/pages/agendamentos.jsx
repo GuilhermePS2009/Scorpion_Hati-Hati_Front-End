@@ -167,15 +167,28 @@ export default function Agendamentos() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
+  const [agendamentoParaReagendar, setAgendamentoParaReagendar] = useState(null);
+  const [novaDataHora, setNovaDataHora] = useState("");
+
+
   useEffect(() => {
     const controlador = new AbortController();
 
     async function carregarAgendamentos() {
       try {
-        const resposta = await fetch(
-          "http://localhost:8080/agendamentos/prestador/2",
-          { signal: controlador.signal }
-        );
+            const usuarioSalvo = JSON.parse(
+              localStorage.getItem("usuario") || "null"
+            );
+
+            if (!usuarioSalvo?.id || usuarioSalvo.tipo !== false) {
+              throw new Error("Entre com uma conta de prestador.");
+            }
+
+            const resposta = await fetch(
+              `http://localhost:8080/agendamentos/prestador/${usuarioSalvo.id}`,
+              { signal: controlador.signal }
+            );
+
 
         if (!resposta.ok) {
           throw new Error("Erro ao buscar agendamentos");
@@ -207,9 +220,11 @@ export default function Agendamentos() {
 
   const servicos = dataSelecionada
     ? agendamentosReais
-        .filter((agendamento) =>
-          agendamento.dataHora?.slice(0, 10) === data
-        )
+      .filter((agendamento) =>
+          agendamento.dataHora?.slice(0, 10) === data &&
+          agendamento.status !== "CANCELADO"
+      )
+
         .map((agendamento) => ({
           id: agendamento.id,
           nome: agendamento.descricao || "Serviço agendado",
@@ -237,12 +252,65 @@ export default function Agendamentos() {
     : "";
 
   // Por enquanto, os botões são apenas demonstrativos.
-  function reagendar() {
-    alert("A função de reagendamento será implementada em breve.");
+  
+  function reagendar(agendamento) {
+      setAgendamentoParaReagendar(agendamento);
+      setNovaDataHora("");
   }
 
-  function cancelar() {
-    alert("A função de cancelamento será implementada em breve.");
+
+
+  async function cancelar(servico) {
+      const confirmou = window.confirm(
+          `Deseja realmente cancelar o serviço "${servico.nome}"?`
+      );
+
+      if (!confirmou) return;
+
+      let usuario;
+
+      try {
+          usuario = JSON.parse(
+              localStorage.getItem("usuario") || "null"
+          );
+      } catch {
+          alert("Faça login novamente.");
+          return;
+      }
+
+      if (!usuario?.id || usuario.tipo !== false) {
+          alert("Entre com uma conta de prestador.");
+          return;
+      }
+
+      try {
+          const resposta = await fetch(
+              `http://localhost:8080/agendamentos/${servico.id}/cancelar/prestador/${usuario.id}`,
+              {
+                  method: "PATCH"
+              }
+          );
+
+          if (!resposta.ok) {
+              throw new Error("Não foi possível cancelar o agendamento.");
+          }
+
+          setAgendamentosReais(lista =>
+              lista.map(agendamento =>
+                  agendamento.id === servico.id
+                      ? { ...agendamento, status: "CANCELADO" }
+                      : agendamento
+              )
+          );
+
+          setAgendamentoParaReagendar(null);
+
+          alert("Agendamento cancelado com sucesso!");
+
+      } catch (erro) {
+          console.error("Erro ao cancelar agendamento:", erro);
+          alert("Não foi possível cancelar o agendamento.");
+      }
   }
 
   return (
@@ -389,12 +457,120 @@ export default function Agendamentos() {
 
                 </div>
 
+                  {agendamentoParaReagendar?.id === servico.id && (
+                      <div style={{
+                          padding: "16px",
+                          marginTop: "12px",
+                          backgroundColor: "#f5f0ff",
+                          borderRadius: "10px"
+                      }}>
+                          <h3>Solicitar reagendamento</h3>
+
+                          <p>Escolha uma nova data e horário para o serviço.</p>
+
+                          
+                          <form onSubmit={async (e) => {
+                              e.preventDefault();
+
+                              let usuario;
+
+                              try {
+                                  usuario = JSON.parse(
+                                      localStorage.getItem("usuario") || "null"
+                                  );
+                              } catch {
+                                  alert("Faça login novamente.");
+                                  return;
+                              }
+
+                              if (!usuario?.id || usuario.tipo !== false) {
+                                  alert("Entre com uma conta de prestador.");
+                                  return;
+                              }
+
+                              if (!novaDataHora || !agendamentoParaReagendar?.id) {
+                                  alert("Selecione uma nova data e horário.");
+                                  return;
+                              }
+
+                              if (new Date(novaDataHora) <= new Date()) {
+                                  alert("Escolha uma data e horário futuros.");
+                                  return;
+                              }
+
+                              try {
+                                  const resposta = await fetch(
+                                      `http://localhost:8080/reagendamentos/agendamento/${agendamentoParaReagendar.id}/prestador/${usuario.id}`,
+                                      {
+                                          method: "POST",
+                                          headers: {
+                                              "Content-Type": "application/json"
+                                          },
+                                          body: JSON.stringify({
+                                              novaDataHora
+                                          })
+                                      }
+                                  );
+
+                                  if (!resposta.ok) {
+                                      throw new Error("Erro ao solicitar reagendamento");
+                                  }
+
+                                  alert("Reagendamento solicitado! Aguardando aprovação do contratante.");
+
+                                  setAgendamentoParaReagendar(null);
+                                  setNovaDataHora("");
+
+                              } catch (erro) {
+                                  console.error("Erro ao solicitar reagendamento:", erro);
+                                  alert("Não foi possível enviar o pedido de reagendamento.");
+                              }
+                          }}>
+
+                              <label htmlFor={`novaDataHora-${servico.id}`}>
+                                  Nova data e horário
+                              </label>
+
+                              <input
+                                  id={`novaDataHora-${servico.id}`}
+                                  type="datetime-local"
+                                  required
+                                  value={novaDataHora}
+                                  min={new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+                                      .toISOString().slice(0, 16)}
+                                  onChange={(e) => setNovaDataHora(e.target.value)}
+                                  style={{
+                                      display: "block",
+                                      padding: "10px",
+                                      margin: "10px 0",
+                                      width: "100%"
+                                  }}
+                              />
+
+                              <button type="submit">
+                                  Enviar solicitação
+                              </button>
+
+                              <button
+                                  type="button"
+                                  onClick={() => {
+                                      setAgendamentoParaReagendar(null);
+                                      setNovaDataHora("");
+                                  }}
+                                  style={{ marginLeft: "10px" }}
+                              >
+                                  Voltar
+                              </button>
+                          </form>
+                      </div>
+                  )}
+
                 {/* BOTÕES */}
                 <div className="ag-card-rodape">
                   <button
                     type="button"
                     className="ag-btn-reagendar"
-                    onClick={reagendar}
+                    onClick={() => reagendar(servico)}
                   >
                     <Icone tipo="calendario" tamanho={20} />
                     Reagendar
@@ -403,7 +579,7 @@ export default function Agendamentos() {
                   <button
                     type="button"
                     className="ag-btn-cancelar"
-                    onClick={cancelar}
+                    onClick={() => cancelar(servico)}
                   >
                     <Icone tipo="fechar" tamanho={20} />
                     Cancelar

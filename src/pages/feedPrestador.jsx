@@ -11,6 +11,15 @@ const tiposFiltro = {
 
 function FeedPrestador() {
   const [vagas, setVagas] = useState([]);
+  const [vagaEnviando, setVagaEnviando] = useState(null);
+  useEffect(() => {
+  const usuarioSalvo = JSON.parse(
+    localStorage.getItem("usuario") || "null"
+  );
+
+  console.log("ID do usuário:", usuarioSalvo?.id);
+  console.log("Tipo do usuário:", usuarioSalvo?.tipo);
+}, []);
 
   // estados do filtro (precisam ficar DENTRO do componente)
   const [filtroAberto, setFiltroAberto] = useState(false);
@@ -35,17 +44,63 @@ function FeedPrestador() {
       .catch((err) => console.error("Ops! Ocorreu um erro: " + err))
   }
 
+
+  async function candidatarSe(idVaga) {
+    if (vagaEnviando !== null) return;
+
+    let usuarioSalvo;
+
+    try {
+      usuarioSalvo = JSON.parse(
+        localStorage.getItem("usuario") || "null"
+      );
+    } catch {
+      alert("Faça login novamente para se candidatar.");
+      return;
+    }
+
+    if (!usuarioSalvo?.id || usuarioSalvo.tipo !== false) {
+      alert("Entre com uma conta de prestador para se candidatar.");
+      return;
+    }
+
+    setVagaEnviando(idVaga);
+
+    try {
+      await api.post(
+        `/candidaturas/vaga/${idVaga}/prestador/${usuarioSalvo.id}`
+      );
+
+      alert("Candidatura enviada com sucesso!");
+    } catch (erro) {
+      console.error("Erro ao enviar candidatura:", erro);
+
+      if (erro.response?.status === 409) {
+        alert("A candidatura já existe ou não pode ser enviada.");
+      } else {
+        alert(
+          "Não foi possível confirmar a candidatura. Verifique antes de tentar novamente."
+        );
+      }
+    } finally {
+      setVagaEnviando(null);
+    }
+  }
+
+
+
   return (
     <>
       <div className="botoes">
         <Link to="/feedPrestador">
           <div className="botao botaoSel"><img src="src/assets/feedFoto.png" alt="Img da Feed"/>Feed</div>
         </Link>
-
-        <Link to="/perfilPrestador">
-          <div className="botao"><img src="src/assets/chatFoto.png" alt="Img do Chat"/>Chat</div>
+        <Link to="/chat" state={{ tipoUsuario: "prestador" }}>
+        <div className="botao">
+          <img src="src/assets/chatFoto.png" alt="Img do Chat"/>
+          Chat
+        </div>
         </Link>
-
         <Link to="/perfilPrestador">
           <div className="botao"><img src="src/assets/perfilFoto.png" alt="Img do Perfil"/>Perfil</div>
         </Link>
@@ -105,6 +160,18 @@ function FeedPrestador() {
               {v.localizacao && <p>Localização: {v.localizacao}</p>}
               {v.nomeContratante && <p>Contratante: {v.nomeContratante}</p>}
               {v.pessoaCuidada && <p>Cuidado: {v.pessoaCuidada}</p>}
+
+                  <button
+                    type="button"
+                    disabled={vagaEnviando !== null}
+                    onClick={() => candidatarSe(v.id)}
+                  >
+                    {vagaEnviando === v.id
+                      ? "Enviando..."
+                      : "Candidatar-se"}
+                  </button>
+
+
             </div>
           ))}
         </div>
