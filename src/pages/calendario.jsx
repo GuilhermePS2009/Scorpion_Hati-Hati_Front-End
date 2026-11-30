@@ -133,10 +133,16 @@ export default function Calendario() {
           `/agendamentos/prestador/${idPrestador}`
         );
 
-        if (ativo) {
-          setAgendamentos(resposta.data);
-          setErroAgendamentos("");
-        }
+        
+              if (ativo) {
+                  setAgendamentos(
+                      resposta.data.filter(
+                          (agendamento) => agendamento.status !== "CANCELADO"
+                      )
+                  );
+    setErroAgendamentos("");
+}
+
       } catch (error) {
         console.error("Erro ao carregar agendamentos:", error);
 
