@@ -1,6 +1,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./css/chat.css";
 import api from "../services/api";
 
@@ -46,6 +46,13 @@ export default function Chat() {
         valor: "",
         localServico: ""
     });
+
+    const navegar = useNavigate()
+
+    const telas = {
+        'FEED': 0,
+        'PERFIL': 1
+    }
 
     
     useEffect(() => {
@@ -394,16 +401,16 @@ useEffect(() => {
         <div className={`chat-container ${contatoSelecionado ? "conversa-aberta" : ""}`}>
 
         <div className="botoes">
-            <Link to="/feedContratante">
-            <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
+            <Link to={feedPath}>
+                <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
             </Link>
 
             <Link to="/chat">
-            <div className="botao botaoSel botaoP"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
+                <div className="botao botaoSel botaoP"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
             </Link>
 
-            <Link to="/perfilContratante">
-            <div className="botao"><img src="src/assets/perfilFoto.png" alt="Perfil" />Perfil</div>
+            <Link to={perfilPath}>
+                <div className="botao"><img src="src/assets/perfilFoto.png" alt="Perfil" />Perfil</div>
             </Link>
         </div>
 
