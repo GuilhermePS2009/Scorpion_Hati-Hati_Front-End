@@ -55,3 +55,61 @@
 @media (max-width: 1100px) {
   :root { --largura-barra: 88px; }
 }
+
+/* ===== FOTO DE PERFIL: igual ao avatar do feed ===== */
+.cabecalho .foto-perfil {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+  width: 150px;
+  height: 150px;
+  box-sizing: border-box;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+
+  /* círculo colorido com ícone de pessoa (prestador = verde) */
+  background-color: #417c4c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='8' r='4.2'/%3E%3Cpath d='M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 58%;
+  box-shadow: 0 0 0 2px #e3f1ee, 0 4px 12px rgba(13, 107, 90, 0.18);
+}
+
+/* contratante = dourado (o perfil do contratante é o que tem o botão Criar) */
+.conteudo:has(.btn-criar) .cabecalho .foto-perfil {
+  background-color: #c98e0a;
+}
+
+/* foto escolhida pelo usuário preenche o círculo */
+.cabecalho .foto-perfil img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* sem foto escolhida ainda: esconde a imagem padrão e mostra o avatar */
+.cabecalho .foto-perfil img[src$="Foto.webp"] {
+  visibility: hidden;
+}
+
+/* selo amarelo da câmera, como no mobile */
+.cabecalho .foto-perfil::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #e6ac1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center / 22px no-repeat;
+}
+
+.cabecalho .foto-perfil:hover::after {
+  background-color: #c99410;
+}

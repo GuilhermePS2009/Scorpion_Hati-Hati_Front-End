@@ -393,29 +393,19 @@ useEffect(() => {
     return (
         <div className={`chat-container ${contatoSelecionado ? "conversa-aberta" : ""}`}>
 
-            {/* MENU LATERAL */}
-            <aside className="chat-sidebar">
+        <div className="botoes">
+            <Link to="/feedContratante">
+            <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
+            </Link>
 
-                <Link to={feedPath} className="sidebar-item">
-                    <img src="/src/assets/feedFoto.png" alt="" />
-                    <span>Feed</span>
-                </Link>
+            <Link to="/chat">
+            <div className="botao botaoSel botaoP"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
+            </Link>
 
-                <Link
-                    to="/chat"
-                    state={{ tipoUsuario }}
-                    className="sidebar-item active"
-                >
-                    <img src="/src/assets/chatFoto.png" alt="" />
-                    <span>Chat</span>
-                </Link>
-
-                <Link to={perfilPath} className="sidebar-item">
-                    <img src="/src/assets/perfilFoto.png" alt="" />
-                    <span>Perfil</span>
-                </Link>
-
-            </aside>
+            <Link to="/perfilContratante">
+            <div className="botao"><img src="src/assets/perfilFoto.png" alt="Perfil" />Perfil</div>
+            </Link>
+        </div>
 
             {/* LISTA DE CONTATOS */}
             <section className="chat-contatos">

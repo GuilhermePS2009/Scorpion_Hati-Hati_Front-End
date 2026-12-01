@@ -130,7 +130,7 @@ function PerfilContratante() {
           <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
         </Link>
 
-        <Link to="/perfilContratante">
+        <Link to="/chat">
           <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
@@ -180,7 +180,9 @@ function PerfilContratante() {
             <img src="src/assets/chatFoto.png" alt="" />
             Chat
           </Link>
+          <Link to="/calendario">
           <div className="calendario" role="img" aria-label="Calendário"></div>
+          </Link>
           <div className="avaliacoes">
   {avaliacoes.map((a) => (
     <div className="avaliacao" key={a.rosto}>
