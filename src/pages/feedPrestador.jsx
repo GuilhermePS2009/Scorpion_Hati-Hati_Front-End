@@ -95,11 +95,9 @@ function FeedPrestador() {
         <Link to="/feedPrestador">
           <div className="botao botaoSel"><img src="src/assets/feedFoto.png" alt="Img da Feed"/>Feed</div>
         </Link>
-        <Link to="/chat" state={{ tipoUsuario: "prestador" }}>
-        <div className="botao">
-          <img src="src/assets/chatFoto.png" alt="Img do Chat"/>
-          Chat
-        </div>
+        
+        <Link to="/chat">
+          <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
         <Link to="/perfilPrestador">
           <div className="botao"><img src="src/assets/perfilFoto.png" alt="Img do Perfil"/>Perfil</div>

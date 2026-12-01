@@ -177,11 +177,8 @@ function FeedContratante() {
           </div>
         </Link>
 
-        <Link to="/perfilContratante">
-          <div className="botao">
-            <img src="src/assets/chatFoto.png" alt="Chat" />
-            Chat
-          </div>
+        <Link to="/chat">
+          <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
         <Link to="/perfilContratante">

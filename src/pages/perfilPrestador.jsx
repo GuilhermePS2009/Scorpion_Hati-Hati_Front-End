@@ -60,7 +60,7 @@ function formatarTamanho(bytes) {
           <div className="botao"><img src="src/assets/feedFoto.png" alt="Feed" />Feed</div>
         </Link>
 
-        <Link to="/perfilPrestador">
+        <Link to="/chat">
           <div className="botao"><img src="src/assets/chatFoto.png" alt="Chat" />Chat</div>
         </Link>
 
